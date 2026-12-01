@@ -85,7 +85,7 @@
           <i data-lucide="wallet" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">ငွေစာရင်းမှတ်တမ်း</h1>
+          <h1 data-i18n="appTitle" class="font-bold text-base sm:text-lg text-slate-900 leading-tight">ငွေစာရင်းမှတ်တမ်း</h1>
           <div class="flex items-center gap-1.5 text-xs">
             <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="sync-text" class="text-slate-500">ချိတ်ဆက်နေသည်...</span>
@@ -97,36 +97,44 @@
       <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>ဒက်ရှ်ဘုတ်</span>
+          <span data-i18n="navDashboard">ဒက်ရှ်ဘုတ်</span>
         </button>
         <button onclick="switchTab('income')" data-tab="income" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
-          <span>ဝင်ငွေ</span>
+          <span data-i18n="navIncome">ဝင်ငွေ</span>
         </button>
         <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
-          <span>အသုံးစရိတ်</span>
+          <span data-i18n="navExpenses">အသုံးစရိတ်</span>
         </button>
         <button onclick="switchTab('savings')" data-tab="savings" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="piggy-bank" class="w-4 h-4"></i>
-          <span>စုငွေ</span>
+          <span data-i18n="navSavings">စုငွေ</span>
         </button>
         <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-          <span>အစီရင်ခံစာ</span>
+          <span data-i18n="navReports">အစီရင်ခံစာ</span>
         </button>
         <button onclick="switchTab('people')" data-tab="people" class="nav-btn-desktop px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="users" class="w-4 h-4"></i>
-          <span>လူစာရင်း</span>
+          <span data-i18n="navPeople">လူစာရင်း</span>
         </button>
       </nav>
 
-      <!-- Group / Device Sync Info Button -->
-      <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition-colors" title="စက်ပစ္စည်းများ ချိတ်ဆက်မှု">
-        <i data-lucide="smartphone" class="w-4 h-4 text-indigo-600"></i>
-        <span class="hidden sm:inline">စာရင်းအဖွဲ့:</span>
-        <span id="header-group-code" class="font-num font-semibold text-indigo-700">FAMILY-01</span>
-      </button>
+      <!-- Right Controls: Language Toggle & Group PIN Sync -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Toggle Button -->
+        <button onclick="toggleLanguage()" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors" title="Switch Language">
+          <i data-lucide="languages" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span id="lang-badge" class="font-num">မြန်မာ | EN</span>
+        </button>
+
+        <!-- Group / Device Sync Info Button -->
+        <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors" title="စက်ပစ္စည်းများ ချိတ်ဆက်မှု">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <span id="header-group-code" class="font-num font-semibold text-indigo-700">FAMILY-01</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -167,21 +175,21 @@ service cloud.firestore {
             <i data-lucide="calendar" class="w-5 h-5"></i>
           </div>
           <div>
-            <label for="dashboard-date" class="block text-xs text-slate-500">ရက်စွဲရွေးချယ်ရန်</label>
+            <label for="dashboard-date" data-i18n="selectDate" class="block text-xs text-slate-500">ရက်စွဲရွေးချယ်ရန်</label>
             <input type="date" id="dashboard-date" onchange="renderDashboard()" class="font-num font-semibold text-slate-800 text-sm sm:text-base bg-transparent focus:outline-none cursor-pointer" />
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="setDashboardToday()" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          <button onclick="setDashboardToday()" data-i18n="today" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
             ယနေ့
           </button>
           <button onclick="openTransactionModal('income')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm flex items-center justify-center gap-1.5 transition-colors">
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>ဝင်ငွေထည့်ရန်</span>
+            <span data-i18n="addIncomeBtn">ဝင်ငွေထည့်ရန်</span>
           </button>
           <button onclick="openTransactionModal('expense')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium shadow-sm flex items-center justify-center gap-1.5 transition-colors">
             <i data-lucide="minus" class="w-4 h-4"></i>
-            <span>အသုံးစရိတ်ထည့်ရန်</span>
+            <span data-i18n="addExpenseBtn">အသုံးစရိတ်ထည့်ရန်</span>
           </button>
         </div>
       </div>
@@ -191,37 +199,37 @@ service cloud.firestore {
         <!-- Total Income Card -->
         <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm relative overflow-hidden">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium text-slate-600">နေ့စဉ် စုစုပေါင်းဝင်ငွေ</span>
+            <span data-i18n="dailyTotalIncome" class="text-sm font-medium text-slate-600">နေ့စဉ် စုစုပေါင်းဝင်ငွေ</span>
             <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <i data-lucide="trending-up" class="w-5 h-5"></i>
             </div>
           </div>
           <div id="dash-total-income" class="font-num text-2xl font-bold text-emerald-600">0 MMK</div>
-          <p class="text-xs text-slate-400 mt-1">ရွေးချယ်ထားသောနေ့အတွက် ဝင်ငွေ</p>
+          <p data-i18n="dailyIncomeSub" class="text-xs text-slate-400 mt-1">ရွေးချယ်ထားသောနေ့အတွက် ဝင်ငွေ</p>
         </div>
 
         <!-- Total Expense Card -->
         <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm relative overflow-hidden">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium text-slate-600">နေ့စဉ် စုစုပေါင်းအသုံးစရိတ်</span>
+            <span data-i18n="dailyTotalExpense" class="text-sm font-medium text-slate-600">နေ့စဉ် စုစုပေါင်းအသုံးစရိတ်</span>
             <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
               <i data-lucide="trending-down" class="w-5 h-5"></i>
             </div>
           </div>
           <div id="dash-total-expense" class="font-num text-2xl font-bold text-rose-600">0 MMK</div>
-          <p class="text-xs text-slate-400 mt-1">ရွေးချယ်ထားသောနေ့အတွက် အသုံးစရိတ်</p>
+          <p data-i18n="dailyExpenseSub" class="text-xs text-slate-400 mt-1">ရွေးချယ်ထားသောနေ့အတွက် အသုံးစရိတ်</p>
         </div>
 
         <!-- Remaining Balance Card -->
         <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 p-5 rounded-2xl text-white shadow-md relative overflow-hidden">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium text-indigo-100">လက်ကျန်ငွေ (Remaining Balance)</span>
+            <span data-i18n="remainingBalance" class="text-sm font-medium text-indigo-100">လက်ကျန်ငွေ (Remaining Balance)</span>
             <div class="w-9 h-9 rounded-xl bg-white/15 text-white flex items-center justify-center">
               <i data-lucide="scale" class="w-5 h-5"></i>
             </div>
           </div>
           <div id="dash-balance" class="font-num text-2xl font-bold text-white">0 MMK</div>
-          <p class="text-xs text-indigo-200 mt-1">ဝင်ငွေ - အသုံးစရိတ် (စုငွေ မပါဝင်ပါ)</p>
+          <p data-i18n="balanceSub" class="text-xs text-indigo-200 mt-1">ဝင်ငွေ - အသုံးစရိတ် (စုငွေ မပါဝင်ပါ)</p>
         </div>
       </div>
 
@@ -229,10 +237,10 @@ service cloud.firestore {
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h2 class="font-bold text-slate-800 text-base">ရွေးချယ်ထားသောနေ့၏ ငွေစာရင်းမှတ်တမ်းများ</h2>
+            <h2 data-i18n="selectedDayRecords" class="font-bold text-slate-800 text-base">ရွေးချယ်ထားသောနေ့၏ ငွေစာရင်းမှတ်တမ်းများ</h2>
             <p id="dash-list-subtitle" class="text-xs text-slate-500 mt-0.5">ဝင်ငွေနှင့် အသုံးစရိတ် စာရင်းများ</p>
           </div>
-          <span id="dash-tx-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-num font-semibold">0 ခု</span>
+          <span id="dash-tx-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-num font-semibold">0</span>
         </div>
         <div id="dash-tx-list" class="divide-y divide-slate-100">
           <!-- Populated dynamically -->
@@ -248,36 +256,36 @@ service cloud.firestore {
             <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
             </span>
-            ဝင်ငွေစာရင်း စီမံခန့်ခွဲမှု
+            <span data-i18n="incomeMgmtTitle">ဝင်ငွေစာရင်း စီမံခန့်ခွဲမှု</span>
           </h2>
-          <p class="text-xs text-slate-500 mt-1">ရရှိသော ဝင်ငွေအားလုံးကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်</p>
+          <p data-i18n="incomeMgmtSub" class="text-xs text-slate-500 mt-1">ရရှိသော ဝင်ငွေအားလုံးကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်</p>
         </div>
         <button onclick="openTransactionModal('income')" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>ဝင်ငွေအသစ် ထည့်ရန်</span>
+          <span data-i18n="addNewIncomeBtn">ဝင်ငွေအသစ် ထည့်ရန်</span>
         </button>
       </div>
 
       <!-- Filter Bar for Income -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
         <div class="flex-1">
-          <label class="block text-xs text-slate-500 mb-1">သူအမည်ဖြင့် စစ်ထုတ်ရန်</label>
+          <label data-i18n="filterByPerson" class="block text-xs text-slate-500 mb-1">သူအမည်ဖြင့် စစ်ထုတ်ရန်</label>
           <select id="income-filter-person" onchange="renderIncomeTab()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="ALL">အားလုံး (All People)</option>
           </select>
         </div>
         <div class="flex-1">
-          <label class="block text-xs text-slate-500 mb-1">ရက်စွဲဖြင့် စစ်ထုတ်ရန် (ရွေးချယ်နိုင်သည်)</label>
+          <label data-i18n="filterByDate" class="block text-xs text-slate-500 mb-1">ရက်စွဲဖြင့် စစ်ထုတ်ရန် (ရွေးချယ်နိုင်သည်)</label>
           <div class="flex gap-2">
             <input type="date" id="income-filter-date" onchange="renderIncomeTab()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button onclick="document.getElementById('income-filter-date').value=''; renderIncomeTab();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 shrink-0">အားလုံးပြ</button>
+            <button onclick="document.getElementById('income-filter-date').value=''; renderIncomeTab();" data-i18n="showAll" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 shrink-0">အားလုံးပြ</button>
           </div>
         </div>
       </div>
 
       <!-- Income Summary Banner -->
       <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl flex items-center justify-between">
-        <span class="text-sm font-medium text-emerald-900">ပြသထားသော စုစုပေါင်းဝင်ငွေ</span>
+        <span data-i18n="displayedTotalIncome" class="text-sm font-medium text-emerald-900">ပြသထားသော စုစုပေါင်းဝင်ငွေ</span>
         <span id="income-tab-total" class="font-num text-xl font-bold text-emerald-700">0 MMK</span>
       </div>
 
@@ -295,36 +303,36 @@ service cloud.firestore {
             <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
               <i data-lucide="arrow-up-circle" class="w-5 h-5"></i>
             </span>
-            အသုံးစရိတ်စာရင်း စီမံခန့်ခွဲမှု
+            <span data-i18n="expenseMgmtTitle">အသုံးစရိတ်စာရင်း စီမံခန့်ခွဲမှု</span>
           </h2>
-          <p class="text-xs text-slate-500 mt-1">နေ့စဉ် အသုံးစရိတ်များကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်</p>
+          <p data-i18n="expenseMgmtSub" class="text-xs text-slate-500 mt-1">နေ့စဉ် အသုံးစရိတ်များကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်</p>
         </div>
         <button onclick="openTransactionModal('expense')" class="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>အသုံးစရိတ်အသစ် ထည့်ရန်</span>
+          <span data-i18n="addNewExpenseBtn">အသုံးစရိတ်အသစ် ထည့်ရန်</span>
         </button>
       </div>
 
       <!-- Filter Bar for Expenses -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
         <div class="flex-1">
-          <label class="block text-xs text-slate-500 mb-1">သူအမည်ဖြင့် စစ်ထုတ်ရန်</label>
+          <label data-i18n="filterByPerson" class="block text-xs text-slate-500 mb-1">သူအမည်ဖြင့် စစ်ထုတ်ရန်</label>
           <select id="expense-filter-person" onchange="renderExpenseTab()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
             <option value="ALL">အားလုံး (All People)</option>
           </select>
         </div>
         <div class="flex-1">
-          <label class="block text-xs text-slate-500 mb-1">ရက်စွဲဖြင့် စစ်ထုတ်ရန် (ရွေးချယ်နိုင်သည်)</label>
+          <label data-i18n="filterByDate" class="block text-xs text-slate-500 mb-1">ရက်စွဲဖြင့် စစ်ထုတ်ရန် (ရွေးချယ်နိုင်သည်)</label>
           <div class="flex gap-2">
             <input type="date" id="expense-filter-date" onchange="renderExpenseTab()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
-            <button onclick="document.getElementById('expense-filter-date').value=''; renderExpenseTab();" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 shrink-0">အားလုံးပြ</button>
+            <button onclick="document.getElementById('expense-filter-date').value=''; renderExpenseTab();" data-i18n="showAll" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-600 shrink-0">အားလုံးပြ</button>
           </div>
         </div>
       </div>
 
       <!-- Expense Summary Banner -->
       <div class="bg-rose-50 border border-rose-200 p-4 rounded-2xl flex items-center justify-between">
-        <span class="text-sm font-medium text-rose-900">ပြသထားသော စုစုပေါင်းအသုံးစရိတ်</span>
+        <span data-i18n="displayedTotalExpense" class="text-sm font-medium text-rose-900">ပြသထားသော စုစုပေါင်းအသုံးစရိတ်</span>
         <span id="expense-tab-total" class="font-num text-xl font-bold text-rose-700">0 MMK</span>
       </div>
 
@@ -342,14 +350,14 @@ service cloud.firestore {
           <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-xs font-medium mb-2">
               <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>သီးသန့် စုငွေစာရင်း (နေ့စဉ် ဝင်ငွေ/အသုံးစရိတ်နှင့် မရောနှောပါ)</span>
+              <span data-i18n="savingsBadge">သီးသန့် စုငွေစာရင်း (နေ့စဉ် ဝင်ငွေ/အသုံးစရိတ်နှင့် မရောနှောပါ)</span>
             </div>
-            <h2 class="text-sm font-medium text-amber-100">စုစုပေါင်း စုငွေပမာဏ (Total Savings)</h2>
+            <h2 data-i18n="totalSavingsLabel" class="text-sm font-medium text-amber-100">စုစုပေါင်း စုငွေပမာဏ (Total Savings)</h2>
             <div id="savings-total-amount" class="font-num text-3xl sm:text-4xl font-bold mt-1">0 MMK</div>
           </div>
           <button onclick="openSavingsModal()" class="px-5 py-3 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors shrink-0">
             <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-            <span>စုငွေအသစ် ထည့်သွင်းရန်</span>
+            <span data-i18n="addSavingsBtn">စုငွေအသစ် ထည့်သွင်းရန်</span>
           </button>
         </div>
       </div>
@@ -357,14 +365,14 @@ service cloud.firestore {
       <!-- Info Notice -->
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-2.5 text-xs text-amber-900">
         <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-        <p>ဤစာမျက်နှာတွင် ထည့်သွင်းသော စုငွေမှတ်တမ်းများသည် သီးသန့်ဖြစ်ပြီး ဒက်ရှ်ဘုတ်နှင့် အစီရင်ခံစာရှိ နေ့စဉ်ဝင်ငွေ၊ အသုံးစရိတ် တွက်ချက်မှုများကို ထိခိုက်မည်မဟုတ်ပါ။</p>
+        <p data-i18n="savingsInfoNotice">ဤစာမျက်နှာတွင် ထည့်သွင်းသော စုငွေမှတ်တမ်းများသည် သီးသန့်ဖြစ်ပြီး ဒက်ရှ်ဘုတ်နှင့် အစီရင်ခံစာရှိ နေ့စဉ်ဝင်ငွေ၊ အသုံးစရိတ် တွက်ချက်မှုများကို ထိခိုက်မည်မဟုတ်ပါ။</p>
       </div>
 
       <!-- Savings History List -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-slate-800 text-base">စုငွေထည့်သွင်းမှု မှတ်တမ်းများ</h3>
-          <span id="savings-count" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-num font-semibold">0 ကြိမ်</span>
+          <h3 data-i18n="savingsHistoryTitle" class="font-bold text-slate-800 text-base">စုငွေထည့်သွင်းမှု မှတ်တမ်းများ</h3>
+          <span id="savings-count" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-num font-semibold">0</span>
         </div>
         <div id="savings-list" class="divide-y divide-slate-100"></div>
       </div>
@@ -375,23 +383,23 @@ service cloud.firestore {
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">ဘဏ္ဍာရေး အစီရင်ခံစာများ (Reports)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">နေ့စဉ်၊ အပတ်စဉ်၊ လစဉ် နှင့် စိတ်ကြိုက်ရက်စွဲအလိုက် စာရင်းချုပ်ကြည့်ရှုရန်</p>
+            <h2 data-i18n="reportsTitle" class="text-lg font-bold text-slate-900">ဘဏ္ဍာရေး အစီရင်ခံစာများ (Reports)</h2>
+            <p data-i18n="reportsSub" class="text-xs text-slate-500 mt-0.5">နေ့စဉ်၊ အပတ်စဉ်၊ လစဉ် နှင့် စိတ်ကြိုက်ရက်စွဲအလိုက် စာရင်းချုပ်ကြည့်ရှုရန်</p>
           </div>
         </div>
 
         <!-- Report Mode Selector Buttons -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button onclick="setReportMode('daily')" data-rmode="daily" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+          <button onclick="setReportMode('daily')" data-rmode="daily" data-i18n="repDaily" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
             နေ့စဉ် (Daily)
           </button>
-          <button onclick="setReportMode('weekly')" data-rmode="weekly" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+          <button onclick="setReportMode('weekly')" data-rmode="weekly" data-i18n="repWeekly" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
             အပတ်စဉ် (Weekly)
           </button>
-          <button onclick="setReportMode('monthly')" data-rmode="monthly" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+          <button onclick="setReportMode('monthly')" data-rmode="monthly" data-i18n="repMonthly" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
             လစဉ် (Monthly)
           </button>
-          <button onclick="setReportMode('custom')" data-rmode="custom" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+          <button onclick="setReportMode('custom')" data-rmode="custom" data-i18n="repCustom" class="report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
             စိတ်ကြိုက်ရက်စွဲ
           </button>
         </div>
@@ -400,37 +408,37 @@ service cloud.firestore {
         <div class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
           <!-- Daily Input -->
           <div id="report-input-daily" class="report-filter-group">
-            <label class="block text-xs font-medium text-slate-600 mb-1">ရက်စွဲရွေးပါ</label>
+            <label data-i18n="selectDate" class="block text-xs font-medium text-slate-600 mb-1">ရက်စွဲရွေးပါ</label>
             <input type="date" id="report-date-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <!-- Weekly Input -->
           <div id="report-input-weekly" class="report-filter-group hidden">
-            <label class="block text-xs font-medium text-slate-600 mb-1">အပတ်စဉ် ရွေးပါ (Week)</label>
+            <label data-i18n="selectWeek" class="block text-xs font-medium text-slate-600 mb-1">အပတ်စဉ် ရွေးပါ (Week)</label>
             <input type="week" id="report-week-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <!-- Monthly Input -->
           <div id="report-input-monthly" class="report-filter-group hidden">
-            <label class="block text-xs font-medium text-slate-600 mb-1">လ ရွေးပါ (Month)</label>
+            <label data-i18n="selectMonth" class="block text-xs font-medium text-slate-600 mb-1">လ ရွေးပါ (Month)</label>
             <input type="month" id="report-month-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <!-- Custom Range Inputs -->
           <div id="report-input-custom" class="report-filter-group hidden sm:col-span-2 grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">စတင်သည့်ရက် (Start)</label>
+              <label data-i18n="startDate" class="block text-xs font-medium text-slate-600 mb-1">စတင်သည့်ရက် (Start)</label>
               <input type="date" id="report-start-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">ပြီးဆုံးသည့်ရက် (End)</label>
+              <label data-i18n="endDate" class="block text-xs font-medium text-slate-600 mb-1">ပြီးဆုံးသည့်ရက် (End)</label>
               <input type="date" id="report-end-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-num bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
 
           <!-- Person Filter in Reports -->
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">သူအမည်ဖြင့် ကြည့်ရှုရန်</label>
+            <label data-i18n="filterByPerson" class="block text-xs font-medium text-slate-600 mb-1">သူအမည်ဖြင့် ကြည့်ရှုရန်</label>
             <select id="report-person-val" onchange="renderReports()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="ALL">အားလုံး (All People)</option>
             </select>
@@ -441,15 +449,15 @@ service cloud.firestore {
       <!-- Report Summary Metrics -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-xs font-medium text-slate-500">စုစုပေါင်း ဝင်ငွေ (Total Income)</span>
+          <span data-i18n="totalIncomeLabel" class="text-xs font-medium text-slate-500">စုစုပေါင်း ဝင်ငွေ (Total Income)</span>
           <div id="rep-total-income" class="font-num text-2xl font-bold text-emerald-600 mt-1">0 MMK</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-xs font-medium text-slate-500">စုစုပေါင်း အသုံးစရိတ် (Total Expenses)</span>
+          <span data-i18n="totalExpenseLabel" class="text-xs font-medium text-slate-500">စုစုပေါင်း အသုံးစရိတ် (Total Expenses)</span>
           <div id="rep-total-expense" class="font-num text-2xl font-bold text-rose-600 mt-1">0 MMK</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <span class="text-xs font-medium text-slate-500">လက်ကျန်ငွေ (Remaining Balance)</span>
+          <span data-i18n="remainingBalance" class="text-xs font-medium text-slate-500">လက်ကျန်ငွေ (Remaining Balance)</span>
           <div id="rep-balance" class="font-num text-2xl font-bold text-indigo-600 mt-1">0 MMK</div>
         </div>
       </div>
@@ -458,10 +466,10 @@ service cloud.firestore {
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 class="font-bold text-slate-800 text-base">အစီရင်ခံစာ အသေးစိတ်မှတ်တမ်း</h3>
+            <h3 data-i18n="reportDetailsTitle" class="font-bold text-slate-800 text-base">အစီရင်ခံစာ အသေးစိတ်မှတ်တမ်း</h3>
             <p id="rep-period-label" class="text-xs text-slate-500 mt-0.5">-</p>
           </div>
-          <span id="rep-tx-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-num font-semibold">0 ခု</span>
+          <span id="rep-tx-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-num font-semibold">0</span>
         </div>
         <div id="report-tx-list" class="divide-y divide-slate-100"></div>
       </div>
@@ -474,16 +482,16 @@ service cloud.firestore {
           <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
             <i data-lucide="users" class="w-5 h-5"></i>
           </span>
-          လူစာရင်း စီမံခန့်ခွဲမှု (People Management)
+          <span data-i18n="peopleMgmtTitle">လူစာရင်း စီမံခန့်ခွဲမှု (People Management)</span>
         </h2>
-        <p class="text-xs text-slate-500 mt-1">ငွေစာရင်းသွင်းမည့် မိသားစုဝင် သို့မဟုတ် အသုံးပြုသူ အမည်များကို ထည့်သွင်း၊ ပြင်ဆင်၊ ဖျက်နိုင်ပါသည်</p>
+        <p data-i18n="peopleMgmtSub" class="text-xs text-slate-500 mt-1">ငွေစာရင်းသွင်းမည့် မိသားစုဝင် သို့မဟုတ် အသုံးပြုသူ အမည်များကို ထည့်သွင်း၊ ပြင်ဆင်၊ ဖျက်နိုင်ပါသည်</p>
 
         <!-- Add Person Form -->
         <form onsubmit="handleAddPerson(event)" class="mt-4 flex gap-2">
           <input type="text" id="new-person-name" required placeholder="အမည်အသစ် ရိုက်ထည့်ပါ (ဥပမာ - ဦးဘ၊ ဒေါ်မြ၊ ကိုကို)..." class="flex-1 px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           <button type="submit" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm flex items-center gap-1.5 shrink-0 transition-colors">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>ထည့်မည်</span>
+            <span data-i18n="addBtn">ထည့်မည်</span>
           </button>
         </form>
       </div>
@@ -491,8 +499,8 @@ service cloud.firestore {
       <!-- People List -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="font-bold text-slate-800 text-base">စာရင်းသွင်းထားသော အမည်များ</h3>
-          <span id="people-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-num font-semibold">0 ဦး</span>
+          <h3 data-i18n="registeredNames" class="font-bold text-slate-800 text-base">စာရင်းသွင်းထားသော အမည်များ</h3>
+          <span id="people-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-num font-semibold">0</span>
         </div>
         <div id="people-list" class="divide-y divide-slate-100"></div>
       </div>
@@ -505,27 +513,27 @@ service cloud.firestore {
     <div class="grid grid-cols-6 gap-0.5">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
-        <span>ဒက်ရှ်ဘုတ်</span>
+        <span data-i18n="navDashboard">ဒက်ရှ်ဘုတ်</span>
       </button>
       <button onclick="switchTab('income')" data-tab="income" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="arrow-down-circle" class="w-5 h-5 mb-0.5"></i>
-        <span>ဝင်ငွေ</span>
+        <span data-i18n="navIncome">ဝင်ငွေ</span>
       </button>
       <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="arrow-up-circle" class="w-5 h-5 mb-0.5"></i>
-        <span>အသုံးစရိတ်</span>
+        <span data-i18n="navExpenses">အသုံးစရိတ်</span>
       </button>
       <button onclick="switchTab('savings')" data-tab="savings" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="piggy-bank" class="w-5 h-5 mb-0.5"></i>
-        <span>စုငွေ</span>
+        <span data-i18n="navSavings">စုငွေ</span>
       </button>
       <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="bar-chart-3" class="w-5 h-5 mb-0.5"></i>
-        <span>အစီရင်ခံစာ</span>
+        <span data-i18n="navReports">အစီရင်ခံစာ</span>
       </button>
       <button onclick="switchTab('people')" data-tab="people" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors">
         <i data-lucide="users" class="w-5 h-5 mb-0.5"></i>
-        <span>လူစာရင်း</span>
+        <span data-i18n="navPeople">လူစာရင်း</span>
       </button>
     </div>
   </nav>
@@ -638,22 +646,22 @@ service cloud.firestore {
 
         <!-- Date & Time -->
         <div>
-          <label for="sav-datetime" class="block text-xs font-medium text-slate-600 mb-1">စုငွေထည့်သွင်းသည့် ရက်စွဲနှင့် အချိန် *</label>
+          <label for="sav-datetime" class="block text-xs font-medium text-slate-600 mb-1">စုငွေထည့်သည့် ရက်စွဲနှင့် အချိန် *</label>
           <input type="datetime-local" id="sav-datetime" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-num text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
 
         <!-- Note -->
         <div>
-          <label for="sav-note" class="block text-xs font-medium text-slate-600 mb-1">မှတ်ချက် (Note) *</label>
-          <textarea id="sav-note" rows="2" required placeholder="ဥပမာ - လစဉ်စုငွေ၊ အရေးပေါ်ရန်ပုံငွေ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          <label for="sav-note" class="block text-xs font-medium text-slate-600 mb-1">မှတ်ချက် / ရည်ရွယ်ချက် (Note) *</label>
+          <textarea id="sav-note" rows="2" required placeholder="ဥပမာ - အရေးပေါ်ရန်ပုံငွေ၊ လစဉ်စုငွေ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
         </div>
 
         <div class="pt-2 flex gap-2">
           <button type="button" onclick="closeModal('modal-savings')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
             မလုပ်တော့ပါ
           </button>
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition-colors">
-            စုငွေ သိမ်းဆည်းမည်
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition-colors">
+            စုငွေသိမ်းမည်
           </button>
         </div>
       </form>
@@ -673,43 +681,65 @@ service cloud.firestore {
         <input type="hidden" id="edit-person-id" />
         <div>
           <label for="edit-person-input" class="block text-xs font-medium text-slate-600 mb-1">အမည်အသစ်</label>
-          <input type="text" id="edit-person-input" required class="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input type="text" id="edit-person-input" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="flex gap-2">
-          <button type="button" onclick="closeModal('modal-edit-person')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">မလုပ်တော့ပါ</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">ပြင်ဆင်မည်</button>
+          <button type="button" onclick="closeModal('modal-edit-person')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">မလုပ်တော့ပါ</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">ပြင်ဆင်မည်</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: MULTI-DEVICE SYNC SETTINGS ==================== -->
+  <!-- ==================== MODAL: MULTI-DEVICE SYNC & PIN SECURITY ==================== -->
   <div id="modal-sync" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-          <i data-lucide="smartphone" class="w-5 h-5 text-indigo-600"></i>
-          <span>ဖုန်းများ အချင်းချင်း ချိတ်ဆက်မှု (Multi-Device Sync)</span>
+          <i data-lucide="shield-lock" class="w-5 h-5 text-indigo-600"></i>
+          <span data-i18n="syncModalTitle">စာရင်းအဖွဲ့ နှင့် PIN လုံခြုံရေး</span>
         </h3>
         <button onclick="closeModal('modal-sync')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="p-5 space-y-4">
-        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5 text-xs text-indigo-900 space-y-1.5">
-          <p class="font-semibold">ဖုန်း ၃-၄ လုံး တစ်ပြိုင်နက် အသုံးပြုနည်း -</p>
-          <p>အောက်ပါ <strong>စာရင်းအဖွဲ့ကုဒ် (Group Code)</strong> တူညီနေပါက ဖုန်းအားလုံးတွင် စာရင်းများ အလိုအလျောက် တိုက်ရိုက် (Real-time) တူညီနေပါမည်။</p>
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5 text-xs text-indigo-900 space-y-1">
+          <p class="font-semibold" data-i18n="syncGuideTitle">Group Code & 4-Digit PIN စနစ် -</p>
+          <p data-i18n="syncGuideDesc">Group အသစ်ဖွဲ့ပါက PIN (ဂဏန်း ၄ လုံး) အသစ်သတ်မှတ်ရမည်ဖြစ်ပြီး၊ ရှိပြီးသား Group ကို အခြားဖုန်းမှ ဝင်ရောက်ပါက ထို PIN ကို မှန်ကန်စွာ ထည့်သွင်းရပါမည်။</p>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1">လက်ရှိ စာရင်းအဖွဲ့ကုဒ် (Group Code)</label>
-          <div class="flex gap-2">
-            <input type="text" id="sync-group-input" placeholder="ဥပမာ - FAMILY-01" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 font-num text-sm font-semibold uppercase bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button onclick="changeGroupCode()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
-              ချိတ်ဆက်မည်
-            </button>
+        <!-- Step 1: Enter Group Code -->
+        <div id="sync-step-group" class="space-y-3">
+          <div>
+            <label data-i18n="groupCodeLabel" class="block text-xs font-medium text-slate-600 mb-1">စာရင်းအဖွဲ့ကုဒ် (Group Code)</label>
+            <div class="flex gap-2">
+              <input type="text" id="sync-group-input" placeholder="ဥပမာ - FAMILY-01" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 font-num text-sm font-semibold uppercase bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="button" id="sync-check-btn" onclick="checkGroupBeforeConnect()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
+                <span data-i18n="nextBtn">ရှေ့ဆက်မည်</span>
+              </button>
+            </div>
           </div>
         </div>
+
+        <!-- Step 2: Create PIN or Verify PIN (Hidden initially) -->
+        <form id="sync-step-pin" onsubmit="handleConfirmGroupPin(event)" class="hidden space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between">
+            <span id="pin-step-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-700">
+              PIN စစ်ဆေးခြင်း
+            </span>
+            <button type="button" onclick="resetSyncModalSteps()" class="text-xs text-slate-500 hover:text-slate-700 underline">ပြန်ပြင်မည်</button>
+          </div>
+          <p id="pin-step-desc" class="text-xs text-slate-600"></p>
+          <div>
+            <label id="pin-input-label" class="block text-xs font-medium text-slate-700 mb-1">ဂဏန်း ၄ လုံး PIN နံပါတ်</label>
+            <input type="password" id="sync-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-num text-center text-xl tracking-[0.5em] font-bold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <p id="pin-error-msg" class="hidden text-xs font-semibold text-rose-600"></p>
+          <button type="submit" id="pin-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            အတည်ပြု ချိတ်ဆက်မည်
+          </button>
+        </form>
 
         <div class="border-t border-slate-100 pt-3 space-y-1.5 text-xs text-slate-500">
           <div class="flex items-center justify-between">
@@ -717,10 +747,37 @@ service cloud.firestore {
             <span class="font-num font-semibold text-slate-700">family-expense-32585</span>
           </div>
           <div class="flex items-center justify-between">
-            <span>Cloud Database အခြေအနေ:</span>
+            <span data-i18n="cloudStatusLabel">Cloud Database အခြေအနေ:</span>
             <span id="modal-sync-status" class="font-semibold text-emerald-600">ချိတ်ဆက်ပြီး (Active)</span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INITIAL LOCK SCREEN (FOR NEW DEVICES) ==================== -->
+  <div id="modal-device-unlock" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden p-6 space-y-4">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 id="unlock-title" class="font-bold text-slate-900 text-lg">Group PIN ထည့်သွင်းပါ</h3>
+        <p id="unlock-desc" class="text-xs text-slate-500">စာရင်းအဖွဲ့ <strong id="unlock-group-label" class="font-num text-indigo-600">FAMILY-01</strong> သို့ ဝင်ရောက်ရန် ဂဏန်း ၄ လုံး PIN နံပါတ် ထည့်သွင်းပါ။</p>
+      </div>
+
+      <form onsubmit="handleUnlockCurrentGroup(event)" class="space-y-3">
+        <input type="password" id="unlock-pin-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-num text-center text-2xl tracking-[0.5em] font-bold bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="unlock-error-msg" class="hidden text-xs font-semibold text-rose-600 text-center"></p>
+        <button type="submit" id="unlock-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+          ဝင်ရောက်မည်
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 text-center">
+        <button type="button" onclick="closeModal('modal-device-unlock'); openSyncModal();" class="text-xs text-indigo-600 hover:underline font-medium">
+          အခြား Group Code အသစ် ပြောင်းလဲချိတ်ဆက်ရန်
+        </button>
       </div>
     </div>
   </div>
@@ -755,7 +812,7 @@ service cloud.firestore {
   <!-- Firebase & Application Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== USER FIREBASE CONFIGURATION ====================
     const firebaseConfig = {
@@ -771,6 +828,9 @@ service cloud.firestore {
     // ==================== GLOBAL STATE ====================
     let db = null;
     let currentGroupCode = localStorage.getItem('mmk_finance_group_code') || 'FAMILY-01';
+    let currentLang = localStorage.getItem('mmk_finance_lang') || 'my';
+    let pendingGroupAction = null; // { code, mode: 'create' | 'verify', existingPin }
+    let unlockScreenMode = 'verify'; // 'create' | 'verify'
     
     // In-memory synchronized state
     let transactions = []; // { id, groupCode, type: 'income'|'expense', amount, personName, datetime, note }
@@ -784,6 +844,158 @@ service cloud.firestore {
     let activeTab = 'dashboard';
     let reportMode = 'daily';
     let isSeedingPeople = false;
+
+    // ==================== TRANSLATIONS (MYANMAR & ENGLISH) ====================
+    const i18n = {
+      my: {
+        appTitle: 'ငွေစာရင်းမှတ်တမ်း',
+        navDashboard: 'ဒက်ရှ်ဘုတ်',
+        navIncome: 'ဝင်ငွေ',
+        navExpenses: 'အသုံးစရိတ်',
+        navSavings: 'စုငွေ',
+        navReports: 'အစီရင်ခံစာ',
+        navPeople: 'လူစာရင်း',
+        selectDate: 'ရက်စွဲရွေးချယ်ရန်',
+        today: 'ယနေ့',
+        addIncomeBtn: 'ဝင်ငွေထည့်ရန်',
+        addExpenseBtn: 'အသုံးစရိတ်ထည့်ရန်',
+        dailyTotalIncome: 'နေ့စဉ် စုစုပေါင်းဝင်ငွေ',
+        dailyIncomeSub: 'ရွေးချယ်ထားသောနေ့အတွက် ဝင်ငွေ',
+        dailyTotalExpense: 'နေ့စဉ် စုစုပေါင်းအသုံးစရိတ်',
+        dailyExpenseSub: 'ရွေးချယ်ထားသောနေ့အတွက် အသုံးစရိတ်',
+        remainingBalance: 'လက်ကျန်ငွေ (Remaining Balance)',
+        balanceSub: 'ဝင်ငွေ - အသုံးစရိတ် (စုငွေ မပါဝင်ပါ)',
+        selectedDayRecords: 'ရွေးချယ်ထားသောနေ့၏ ငွေစာရင်းမှတ်တမ်းများ',
+        incomeMgmtTitle: 'ဝင်ငွေစာရင်း စီမံခန့်ခွဲမှု',
+        incomeMgmtSub: 'ရရှိသော ဝင်ငွေအားလုံးကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်',
+        addNewIncomeBtn: 'ဝင်ငွေအသစ် ထည့်ရန်',
+        filterByPerson: 'သူအမည်ဖြင့် စစ်ထုတ်ရန်',
+        filterByDate: 'ရက်စွဲဖြင့် စစ်ထုတ်ရန် (ရွေးချယ်နိုင်သည်)',
+        showAll: 'အားလုံးပြ',
+        displayedTotalIncome: 'ပြသထားသော စုစုပေါင်းဝင်ငွေ',
+        expenseMgmtTitle: 'အသုံးစရိတ်စာရင်း စီမံခန့်ခွဲမှု',
+        expenseMgmtSub: 'နေ့စဉ် အသုံးစရိတ်များကို မှတ်တမ်းတင်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းများ ပြုလုပ်နိုင်ပါသည်',
+        addNewExpenseBtn: 'အသုံးစရိတ်အသစ် ထည့်ရန်',
+        displayedTotalExpense: 'ပြသထားသော စုစုပေါင်းအသုံးစရိတ်',
+        savingsBadge: 'သီးသန့် စုငွေစာရင်း (နေ့စဉ် ဝင်ငွေ/အသုံးစရိတ်နှင့် မရောနှောပါ)',
+        totalSavingsLabel: 'စုစုပေါင်း စုငွေပမာဏ (Total Savings)',
+        addSavingsBtn: 'စုငွေအသစ် ထည့်သွင်းရန်',
+        savingsInfoNotice: 'ဤစာမျက်နှာတွင် ထည့်သွင်းသော စုငွေမှတ်တမ်းများသည် သီးသန့်ဖြစ်ပြီး ဒက်ရှ်ဘုတ်နှင့် အစီရင်ခံစာရှိ နေ့စဉ်ဝင်ငွေ၊ အသုံးစရိတ် တွက်ချက်မှုများကို ထိခိုက်မည်မဟုတ်ပါ။',
+        savingsHistoryTitle: 'စုငွေထည့်သွင်းမှု မှတ်တမ်းများ',
+        reportsTitle: 'ဘဏ္ဍာရေး အစီရင်ခံစာများ (Reports)',
+        reportsSub: 'နေ့စဉ်၊ အပတ်စဉ်၊ လစဉ် နှင့် စိတ်ကြိုက်ရက်စွဲအလိုက် စာရင်းချုပ်ကြည့်ရှုရန်',
+        repDaily: 'နေ့စဉ် (Daily)',
+        repWeekly: 'အပတ်စဉ် (Weekly)',
+        repMonthly: 'လစဉ် (Monthly)',
+        repCustom: 'စိတ်ကြိုက်ရက်စွဲ',
+        selectWeek: 'အပတ်စဉ် ရွေးပါ (Week)',
+        selectMonth: 'လ ရွေးပါ (Month)',
+        startDate: 'စတင်သည့်ရက် (Start)',
+        endDate: 'ပြီးဆုံးသည့်ရက် (End)',
+        totalIncomeLabel: 'စုစုပေါင်း ဝင်ငွေ (Total Income)',
+        totalExpenseLabel: 'စုစုပေါင်း အသုံးစရိတ် (Total Expenses)',
+        reportDetailsTitle: 'အစီရင်ခံစာ အသေးစိတ်မှတ်တမ်း',
+        peopleMgmtTitle: 'လူစာရင်း စီမံခန့်ခွဲမှု (People Management)',
+        peopleMgmtSub: 'ငွေစာရင်းသွင်းမည့် မိသားစုဝင် သို့မဟုတ် အသုံးပြုသူ အမည်များကို ထည့်သွင်း၊ ပြင်ဆင်၊ ဖျက်နိုင်ပါသည်',
+        addBtn: 'ထည့်မည်',
+        registeredNames: 'စာရင်းသွင်းထားသော အမည်များ',
+        syncModalTitle: 'စာရင်းအဖွဲ့ နှင့် PIN လုံခြုံရေး',
+        syncGuideTitle: 'Group Code & 4-Digit PIN စနစ် -',
+        syncGuideDesc: 'Group အသစ်ဖွဲ့ပါက PIN (ဂဏန်း ၄ လုံး) အသစ်သတ်မှတ်ရမည်ဖြစ်ပြီး၊ ရှိပြီးသား Group ကို အခြားဖုန်းမှ ဝင်ရောက်ပါက ထို PIN ကို မှန်ကန်စွာ ထည့်သွင်းရပါမည်။',
+        groupCodeLabel: 'စာရင်းအဖွဲ့ကုဒ် (Group Code)',
+        nextBtn: 'ရှေ့ဆက်မည်',
+        cloudStatusLabel: 'Cloud Database အခြေအနေ:',
+        badgeIncome: 'ဝင်ငွေ',
+        badgeExpense: 'အသုံးစရိတ်',
+        allPeopleOption: 'အားလုံး (All People)'
+      },
+      en: {
+        appTitle: 'Expense Tracker',
+        navDashboard: 'Dashboard',
+        navIncome: 'Income',
+        navExpenses: 'Expenses',
+        navSavings: 'Savings',
+        navReports: 'Reports',
+        navPeople: 'People',
+        selectDate: 'Select Date',
+        today: 'Today',
+        addIncomeBtn: 'Add Income',
+        addExpenseBtn: 'Add Expense',
+        dailyTotalIncome: 'Daily Total Income',
+        dailyIncomeSub: 'Total income for selected date',
+        dailyTotalExpense: 'Daily Total Expenses',
+        dailyExpenseSub: 'Total expenses for selected date',
+        remainingBalance: 'Remaining Balance',
+        balanceSub: 'Income - Expenses (Excludes Savings)',
+        selectedDayRecords: 'Transactions for Selected Date',
+        incomeMgmtTitle: 'Income Management',
+        incomeMgmtSub: 'Record, edit, and delete all incoming money',
+        addNewIncomeBtn: 'Add New Income',
+        filterByPerson: 'Filter by Person',
+        filterByDate: 'Filter by Date (Optional)',
+        showAll: 'Show All',
+        displayedTotalIncome: 'Displayed Total Income',
+        expenseMgmtTitle: 'Expense Management',
+        expenseMgmtSub: 'Record, edit, and delete daily expenses',
+        addNewExpenseBtn: 'Add New Expense',
+        displayedTotalExpense: 'Displayed Total Expenses',
+        savingsBadge: 'Separate Savings Account (Does not affect Daily Income/Expense)',
+        totalSavingsLabel: 'Total Savings Balance',
+        addSavingsBtn: 'Deposit Savings',
+        savingsInfoNotice: 'Savings recorded here are kept completely separate and will never affect daily income or expense calculations.',
+        savingsHistoryTitle: 'Savings Deposit History',
+        reportsTitle: 'Financial Reports',
+        reportsSub: 'View daily, weekly, monthly, and custom date range summaries',
+        repDaily: 'Daily',
+        repWeekly: 'Weekly',
+        repMonthly: 'Monthly',
+        repCustom: 'Custom Range',
+        selectWeek: 'Select Week',
+        selectMonth: 'Select Month',
+        startDate: 'Start Date',
+        endDate: 'End Date',
+        totalIncomeLabel: 'Total Income',
+        totalExpenseLabel: 'Total Expenses',
+        reportDetailsTitle: 'Report Transaction History',
+        peopleMgmtTitle: 'People Management',
+        peopleMgmtSub: 'Add, edit, or remove family members/users',
+        addBtn: 'Add',
+        registeredNames: 'Registered People',
+        syncModalTitle: 'Group & PIN Security',
+        syncGuideTitle: 'Group Code & 4-Digit PIN Protection:',
+        syncGuideDesc: 'Creating a new Group Code requires setting a 4-digit PIN. Joining an existing Group from another phone requires entering that PIN.',
+        groupCodeLabel: 'Group Code',
+        nextBtn: 'Next',
+        cloudStatusLabel: 'Cloud Database Status:',
+        badgeIncome: 'Income',
+        badgeExpense: 'Expense',
+        allPeopleOption: 'All People'
+      }
+    };
+
+    function applyTranslations() {
+      const dict = i18n[currentLang] || i18n.my;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      const langBadge = document.getElementById('lang-badge');
+      if (langBadge) {
+        langBadge.textContent = currentLang === 'my' ? 'မြန်မာ | EN' : 'EN | မြန်မာ';
+      }
+      populatePersonDropdowns();
+      renderAllViews();
+      renderSavingsTab();
+    }
+
+    window.toggleLanguage = function() {
+      currentLang = currentLang === 'my' ? 'en' : 'my';
+      localStorage.setItem('mmk_finance_lang', currentLang);
+      applyTranslations();
+      showToast(currentLang === 'my' ? 'မြန်မာဘာသာသို့ ပြောင်းလဲပြီးပါပြီ' : 'Switched to English');
+    };
 
     // ==================== FORMATTING HELPERS ====================
     function formatMMK(amount) {
@@ -881,17 +1093,108 @@ service cloud.firestore {
 
       updateNavUI();
       setReportMode('daily');
+      applyTranslations();
       lucide.createIcons();
 
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
-        subscribeToCloudData();
+        await verifySavedGroupAccess();
       } catch (err) {
         console.error('Firebase init error:', err);
         setSyncStatus(false, 'Firebase ချိတ်ဆက်မှု မအောင်မြင်ပါ: ' + err.message);
       }
     }
+
+    // Check if currentGroupCode has a PIN in Firestore and whether this device has unlocked it
+    async function verifySavedGroupAccess() {
+      if (!db) return;
+      try {
+        const groupDocRef = doc(db, 'groups', currentGroupCode);
+        const groupSnap = await getDoc(groupDocRef);
+        const unlockedPins = JSON.parse(localStorage.getItem('mmk_finance_unlocked_pins') || '{}');
+
+        if (!groupSnap.exists()) {
+          // Group doesn't exist yet -> prompt user to create a 4-digit PIN for it
+          unlockScreenMode = 'create';
+          document.getElementById('unlock-group-label').textContent = currentGroupCode;
+          document.getElementById('unlock-title').textContent = currentLang === 'my' ? 'Group အသစ်အတွက် PIN သတ်မှတ်ပါ' : 'Create 4-Digit Group PIN';
+          document.getElementById('unlock-desc').innerHTML = currentLang === 'my'
+            ? `စာရင်းအဖွဲ့ <strong class="font-num text-indigo-600">${escapeHTML(currentGroupCode)}</strong> အသစ်စတင်ရန် ဂဏန်း ၄ လုံး PIN သတ်မှတ်ပေးပါ။`
+            : `Set a new 4-digit PIN to protect group <strong class="font-num text-indigo-600">${escapeHTML(currentGroupCode)}</strong>.`;
+          document.getElementById('unlock-submit-btn').textContent = currentLang === 'my' ? 'PIN သတ်မှတ်ပြီး စတင်မည်' : 'Set PIN & Start';
+          document.getElementById('unlock-pin-input').value = '';
+          document.getElementById('unlock-error-msg').classList.add('hidden');
+          openModal('modal-device-unlock');
+          setSyncStatus(true);
+        } else {
+          const data = groupSnap.data();
+          if (unlockedPins[currentGroupCode] === data.pin) {
+            // Already unlocked on this device
+            subscribeToCloudData();
+          } else {
+            // Needs PIN verification
+            unlockScreenMode = 'verify';
+            document.getElementById('unlock-group-label').textContent = currentGroupCode;
+            document.getElementById('unlock-title').textContent = currentLang === 'my' ? 'Group PIN ထည့်သွင်းပါ' : 'Enter 4-Digit Group PIN';
+            document.getElementById('unlock-desc').innerHTML = currentLang === 'my'
+              ? `စာရင်းအဖွဲ့ <strong class="font-num text-indigo-600">${escapeHTML(currentGroupCode)}</strong> သို့ ဝင်ရောက်ရန် သတ်မှတ်ထားသော ဂဏန်း ၄ လုံး PIN ထည့်ပါ။`
+              : `Enter the 4-digit PIN to access group <strong class="font-num text-indigo-600">${escapeHTML(currentGroupCode)}</strong>.`;
+            document.getElementById('unlock-submit-btn').textContent = currentLang === 'my' ? 'ဝင်ရောက်မည်' : 'Unlock Group';
+            document.getElementById('unlock-pin-input').value = '';
+            document.getElementById('unlock-error-msg').classList.add('hidden');
+            openModal('modal-device-unlock');
+            setSyncStatus(true);
+          }
+        }
+      } catch (err) {
+        handleFirestoreError(err);
+      }
+    }
+
+    window.handleUnlockCurrentGroup = async function(e) {
+      e.preventDefault();
+      if (!db) return;
+      const pin = document.getElementById('unlock-pin-input').value.trim();
+      const errEl = document.getElementById('unlock-error-msg');
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = currentLang === 'my' ? 'ဂဏန်း ၄ လုံး အတိအကျ ရိုက်ထည့်ပါ' : 'Please enter exactly 4 digits';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const groupDocRef = doc(db, 'groups', currentGroupCode);
+        const unlockedPins = JSON.parse(localStorage.getItem('mmk_finance_unlocked_pins') || '{}');
+
+        if (unlockScreenMode === 'create') {
+          await setDoc(groupDocRef, {
+            groupCode: currentGroupCode,
+            pin,
+            createdAt: serverTimestamp()
+          });
+          unlockedPins[currentGroupCode] = pin;
+          localStorage.setItem('mmk_finance_unlocked_pins', JSON.stringify(unlockedPins));
+          closeModal('modal-device-unlock');
+          subscribeToCloudData();
+          showToast(currentLang === 'my' ? 'PIN သတ်မှတ်ပြီး စာရင်းစတင်နိုင်ပါပြီ' : 'Group PIN created!');
+        } else {
+          const snap = await getDoc(groupDocRef);
+          if (snap.exists() && snap.data().pin === pin) {
+            unlockedPins[currentGroupCode] = pin;
+            localStorage.setItem('mmk_finance_unlocked_pins', JSON.stringify(unlockedPins));
+            closeModal('modal-device-unlock');
+            subscribeToCloudData();
+            showToast(currentLang === 'my' ? 'PIN မှန်ကန်ပါသည် - ချိတ်ဆက်ပြီးပါပြီ' : 'PIN verified!');
+          } else {
+            errEl.textContent = currentLang === 'my' ? 'PIN နံပါတ် မှားယွင်းနေပါသည်' : 'Incorrect PIN';
+            errEl.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        handleFirestoreError(err);
+      }
+    };
 
     function setSyncStatus(connected, errorMsg = '') {
       const dot = document.getElementById('sync-dot');
@@ -1075,12 +1378,13 @@ service cloud.firestore {
         }
       });
 
+      const allLabel = (i18n[currentLang] && i18n[currentLang].allPeopleOption) || 'အားလုံး (All People)';
       const filterSelects = ['income-filter-person', 'expense-filter-person', 'report-person-val'];
       filterSelects.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const currentVal = el.value || 'ALL';
-        el.innerHTML = `<option value="ALL">အားလုံး (All People)</option>` +
+        el.innerHTML = `<option value="ALL">${allLabel}</option>` +
           people.map(p => `<option value="${escapeHTML(p.name)}">${escapeHTML(p.name)}</option>`).join('');
         el.value = Array.from(el.options).some(o => o.value === currentVal) ? currentVal : 'ALL';
       });
@@ -1306,6 +1610,7 @@ service cloud.firestore {
       const sign = isIncome ? '+' : '-';
       const iconName = isIncome ? 'arrow-down-left' : 'arrow-up-right';
       const iconBg = isIncome ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600';
+      const dict = i18n[currentLang] || i18n.my;
 
       return `
         <div class="p-4 sm:px-5 hover:bg-slate-50/80 transition-colors flex items-start sm:items-center justify-between gap-3">
@@ -1317,7 +1622,7 @@ service cloud.firestore {
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-semibold text-slate-900 text-sm sm:text-base break-words">${escapeHTML(tx.note)}</span>
                 <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${badgeClass}">
-                  ${isIncome ? 'ဝင်ငွေ' : 'အသုံးစရိတ်'}
+                  ${isIncome ? dict.badgeIncome : dict.badgeExpense}
                 </span>
               </div>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1">
@@ -1568,7 +1873,7 @@ service cloud.firestore {
                 +${formatMMK(s.amount)}
               </span>
               <div class="flex items-center gap-1">
-                <button onclick="editSavingsById('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="ပြင်ဆင်ရန်">
+                <button onclick="editSavingsById('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors" title="ပြင်ဆင်ရန်">
                   <i data-lucide="pencil" class="w-4 h-4"></i>
                 </button>
                 <button onclick="confirmDeleteSavings('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="ဖျက်ရန်">
@@ -1582,20 +1887,17 @@ service cloud.firestore {
       lucide.createIcons();
     }
 
-    // ==================== REPORTS & HISTORY ====================
+    // ==================== REPORTS (DAILY, WEEKLY, MONTHLY, CUSTOM) ====================
     window.setReportMode = function(mode) {
       reportMode = mode;
-
-      // Update buttons
       document.querySelectorAll('.report-mode-btn').forEach(btn => {
         if (btn.dataset.rmode === mode) {
           btn.className = 'report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-600 bg-indigo-600 text-white shadow-xs transition-all';
         } else {
-          btn.className = 'report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all';
+          btn.className = 'report-mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-all';
         }
       });
 
-      // Show relevant filter input
       document.querySelectorAll('.report-filter-group').forEach(el => el.classList.add('hidden'));
       const activeGroup = document.getElementById(`report-input-${mode}`);
       if (activeGroup) activeGroup.classList.remove('hidden');
@@ -1604,42 +1906,43 @@ service cloud.firestore {
     };
 
     window.renderReports = function() {
-      const personFilter = document.getElementById('report-person-val').value;
+      const personFilter = document.getElementById('report-person-val').value || 'ALL';
       let startDate = '';
       let endDate = '';
-      let periodLabel = '';
+      let periodText = '';
 
       if (reportMode === 'daily') {
         const d = document.getElementById('report-date-val').value || getLocalDateString();
         startDate = d;
         endDate = d;
-        periodLabel = `နေ့စဉ် အစီရင်ခံစာ (${d})`;
+        periodText = currentLang === 'my' ? `နေ့စဉ် အစီရင်ခံစာ: ${d}` : `Daily Report: ${d}`;
       } else if (reportMode === 'weekly') {
         const w = document.getElementById('report-week-val').value || getWeekString();
         const range = getDateRangeOfISOWeek(w);
         startDate = range.start;
         endDate = range.end;
-        periodLabel = `အပတ်စဉ် အစီရင်ခံစာ (${startDate} မှ ${endDate} အထိ)`;
+        periodText = currentLang === 'my'
+          ? `အပတ်စဉ် (${w}): ${startDate} မှ ${endDate} အထိ`
+          : `Weekly (${w}): ${startDate} to ${endDate}`;
       } else if (reportMode === 'monthly') {
         const m = document.getElementById('report-month-val').value || getLocalDateString().slice(0, 7);
         startDate = `${m}-01`;
         endDate = `${m}-31`;
-        periodLabel = `လစဉ် အစီရင်ခံစာ (${m})`;
+        periodText = currentLang === 'my' ? `လစဉ် အစီရင်ခံစာ: ${m}` : `Monthly Report: ${m}`;
       } else if (reportMode === 'custom') {
         startDate = document.getElementById('report-start-val').value || getLocalDateString();
         endDate = document.getElementById('report-end-val').value || startDate;
-        periodLabel = `စိတ်ကြိုက်ရက်စွဲ အစီရင်ခံစာ (${startDate} မှ ${endDate} အထိ)`;
+        periodText = currentLang === 'my'
+          ? `စိတ်ကြိုက်ရက်စွဲ: ${startDate} မှ ${endDate} အထိ`
+          : `Custom Range: ${startDate} to ${endDate}`;
       }
 
-      let filtered = transactions.filter(t => {
+      const filtered = transactions.filter(t => {
         const txDate = (t.datetime || '').slice(0, 10);
-        return txDate >= startDate && txDate <= endDate;
+        const inDateRange = txDate >= startDate && txDate <= endDate;
+        const matchesPerson = personFilter === 'ALL' || t.personName === personFilter;
+        return inDateRange && matchesPerson;
       });
-
-      if (personFilter && personFilter !== 'ALL') {
-        filtered = filtered.filter(t => t.personName === personFilter);
-        periodLabel += ` • ${personFilter}`;
-      }
 
       let totalIncome = 0;
       let totalExpense = 0;
@@ -1652,19 +1955,19 @@ service cloud.firestore {
       document.getElementById('rep-total-income').textContent = formatMMK(totalIncome);
       document.getElementById('rep-total-expense').textContent = formatMMK(totalExpense);
       document.getElementById('rep-balance').textContent = formatMMK(balance);
-      document.getElementById('rep-period-label').textContent = periodLabel;
-      document.getElementById('rep-tx-count').textContent = `${filtered.length} ခု`;
+      document.getElementById('rep-period-label').textContent = periodText;
+      document.getElementById('rep-tx-count').textContent = currentLang === 'my' ? `${filtered.length} ခု` : `${filtered.length}`;
 
       const listEl = document.getElementById('report-tx-list');
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">ရွေးချယ်ထားသော ကာလအတွင်း မှတ်တမ်းမရှိပါ</div>`;
+        listEl.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">${currentLang === 'my' ? 'ရွေးချယ်ထားသော ကာလအတွင်း စာရင်းမှတ်တမ်း မရှိပါ' : 'No transactions found for this period'}</div>`;
       } else {
         listEl.innerHTML = filtered.map(createTransactionRowHTML).join('');
       }
       lucide.createIcons();
     };
 
-    // ==================== MULTI-DEVICE GROUP SWITCHING ====================
+    // ==================== MULTI-DEVICE GROUP SWITCHING WITH PIN ====================
     window.copyFirestoreRules = function() {
       const rulesText = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if true;\n    }\n  }\n}`;
       const textarea = document.createElement('textarea');
@@ -1680,20 +1983,122 @@ service cloud.firestore {
       document.body.removeChild(textarea);
     };
 
+    window.resetSyncModalSteps = function() {
+      pendingGroupAction = null;
+      document.getElementById('sync-step-pin').classList.add('hidden');
+      document.getElementById('sync-pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      document.getElementById('sync-group-input').disabled = false;
+      document.getElementById('sync-check-btn').disabled = false;
+    };
+
     window.openSyncModal = function() {
+      resetSyncModalSteps();
       document.getElementById('sync-group-input').value = currentGroupCode;
       openModal('modal-sync');
     };
 
-    window.changeGroupCode = function() {
-      const val = document.getElementById('sync-group-input').value.trim().toUpperCase();
-      if (!val) return;
-      currentGroupCode = val;
-      localStorage.setItem('mmk_finance_group_code', currentGroupCode);
-      document.getElementById('header-group-code').textContent = currentGroupCode;
-      subscribeToCloudData();
-      closeModal('modal-sync');
-      showToast(`စာရင်းအဖွဲ့ "${currentGroupCode}" သို့ ပြောင်းလဲချိတ်ဆက်ပြီးပါပြီ`);
+    window.checkGroupBeforeConnect = async function() {
+      if (!db) return;
+      const code = document.getElementById('sync-group-input').value.trim().toUpperCase();
+      if (!code) return;
+
+      const checkBtn = document.getElementById('sync-check-btn');
+      checkBtn.disabled = true;
+
+      try {
+        const groupDocRef = doc(db, 'groups', code);
+        const snap = await getDoc(groupDocRef);
+
+        const pinStepEl = document.getElementById('sync-step-pin');
+        const badgeEl = document.getElementById('pin-step-badge');
+        const descEl = document.getElementById('pin-step-desc');
+        const labelEl = document.getElementById('pin-input-label');
+        const submitBtn = document.getElementById('pin-submit-btn');
+
+        document.getElementById('sync-group-input').disabled = true;
+        document.getElementById('pin-error-msg').classList.add('hidden');
+        document.getElementById('sync-pin-input').value = '';
+
+        if (!snap.exists()) {
+          // New Group -> Create PIN mode
+          pendingGroupAction = { code, mode: 'create', existingPin: null };
+          badgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700';
+          badgeEl.textContent = currentLang === 'my' ? 'Group အသစ် (Create PIN)' : 'New Group (Create PIN)';
+          descEl.textContent = currentLang === 'my'
+            ? `"${code}" သည် Group အသစ်ဖြစ်ပါသည်။ အခြားသူများ အလွယ်တကူ ဝင်မရစေရန် ဂဏန်း ၄ လုံး PIN အသစ် သတ်မှတ်ပါ။`
+            : `"${code}" is a new group. Create a 4-digit PIN to protect it.`;
+          labelEl.textContent = currentLang === 'my' ? 'PIN အသစ် သတ်မှတ်ပါ (ဂဏန်း ၄ လုံး)' : 'Create 4-Digit PIN';
+          submitBtn.textContent = currentLang === 'my' ? 'PIN သတ်မှတ်ပြီး ချိတ်ဆက်မည်' : 'Create PIN & Connect';
+        } else {
+          // Existing Group -> Verify PIN mode
+          const data = snap.data();
+          pendingGroupAction = { code, mode: 'verify', existingPin: data.pin };
+          badgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800';
+          badgeEl.textContent = currentLang === 'my' ? 'PIN စစ်ဆေးခြင်း (Verify PIN)' : 'Existing Group (Verify PIN)';
+          descEl.textContent = currentLang === 'my'
+            ? `"${code}" သို့ ဝင်ရောက်ရန် သတ်မှတ်ထားသော ဂဏန်း ၄ လုံး PIN နံပါတ်ကို ထည့်သွင်းပါ။`
+            : `Enter the 4-digit PIN for "${code}" to connect.`;
+          labelEl.textContent = currentLang === 'my' ? 'သတ်မှတ်ထားသော PIN (ဂဏန်း ၄ လုံး)' : 'Enter 4-Digit PIN';
+          submitBtn.textContent = currentLang === 'my' ? 'PIN အတည်ပြု ချိတ်ဆက်မည်' : 'Verify PIN & Connect';
+        }
+
+        pinStepEl.classList.remove('hidden');
+        document.getElementById('sync-pin-input').focus();
+      } catch (err) {
+        handleFirestoreError(err);
+        checkBtn.disabled = false;
+      }
+    };
+
+    window.handleConfirmGroupPin = async function(e) {
+      e.preventDefault();
+      if (!db || !pendingGroupAction) return;
+
+      const pin = document.getElementById('sync-pin-input').value.trim();
+      const errEl = document.getElementById('pin-error-msg');
+
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = currentLang === 'my' ? 'ဂဏန်း ၄ လုံး အတိအကျ ရိုက်ထည့်ပါ' : 'Please enter exactly 4 digits';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const { code, mode, existingPin } = pendingGroupAction;
+        const unlockedPins = JSON.parse(localStorage.getItem('mmk_finance_unlocked_pins') || '{}');
+
+        if (mode === 'create') {
+          await setDoc(doc(db, 'groups', code), {
+            groupCode: code,
+            pin,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          if (pin !== existingPin) {
+            errEl.textContent = currentLang === 'my' ? 'PIN နံပါတ် မှားယွင်းနေပါသည်! ပြန်လည်စစ်ဆေးပါ။' : 'Incorrect PIN! Please try again.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        // Save unlocked state & switch active group
+        unlockedPins[code] = pin;
+        localStorage.setItem('mmk_finance_unlocked_pins', JSON.stringify(unlockedPins));
+        currentGroupCode = code;
+        localStorage.setItem('mmk_finance_group_code', currentGroupCode);
+        document.getElementById('header-group-code').textContent = currentGroupCode;
+
+        subscribeToCloudData();
+        closeModal('modal-sync');
+        showToast(
+          mode === 'create'
+            ? (currentLang === 'my' ? `Group "${code}" နှင့် PIN အသစ် သတ်မှတ်ပြီးပါပြီ` : `Created group "${code}" with PIN!`)
+            : (currentLang === 'my' ? `စာရင်းအဖွဲ့ "${code}" သို့ ချိတ်ဆက်ပြီးပါပြီ` : `Connected to "${code}"!`)
+        );
+      } catch (err) {
+        handleFirestoreError(err);
+      }
     };
 
     // ==================== MODAL & CONFIRM HELPERS ====================
@@ -1728,3 +2133,4 @@ service cloud.firestore {
   </script>
 </body>
 </html>
+
